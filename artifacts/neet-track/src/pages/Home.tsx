@@ -30,6 +30,7 @@ export default function Home() {
     <div className="min-h-[100dvh] bg-background text-foreground flex flex-col">
       <Header progress={progress} />
       
+      
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 md:py-12">
         <Tabs defaultValue="physics" className="w-full flex flex-col gap-5 sm:gap-8">
           <div className="flex items-center justify-between gap-3">
@@ -89,6 +90,17 @@ export default function Home() {
           </div>
         </Tabs>
       </main>
+
+      <footer className="py-4 text-center border-t border-border/40">
+        <a
+          href="http://pwx.onrender.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+        >
+          Powered by <span className="font-bold">PWX</span>
+        </a>
+      </footer>
     </div>
   );
 }
