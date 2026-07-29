@@ -30,7 +30,8 @@ export function UnitList({ subject, progress, onToggleTopic }: UnitListProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center gap-2">
+      {/* Horizontally scrollable on mobile so buttons never wrap */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-none">
         <FilterButton active={filter === "all"} onClick={() => setFilter("all")}>All</FilterButton>
         <FilterButton active={filter === "not-started"} onClick={() => setFilter("not-started")}>Not Started</FilterButton>
         <FilterButton active={filter === "in-progress"} onClick={() => setFilter("in-progress")}>In Progress</FilterButton>
@@ -78,7 +79,7 @@ function FilterButton({ active, onClick, children }: { active: boolean; onClick:
     <button
       onClick={onClick}
       className={cn(
-        "px-4 py-1.5 rounded-full text-sm font-bold transition-all focus:outline-none",
+        "px-4 py-2 rounded-full text-sm font-bold transition-all focus:outline-none whitespace-nowrap shrink-0 min-h-[40px]",
         active 
           ? "bg-foreground text-background shadow-md" 
           : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"

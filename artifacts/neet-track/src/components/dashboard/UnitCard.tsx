@@ -34,12 +34,12 @@ export function UnitCard({ unit, subjectColor, progress, onToggleTopic, defaultE
     >
       <button
         onClick={() => setExpanded(!expanded)}
-        className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors focus:outline-none focus-visible:bg-black/[0.02] group"
+        className="w-full text-left px-4 sm:px-5 py-4 flex items-center justify-between gap-3 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors focus:outline-none focus-visible:bg-black/[0.02] group min-h-[64px]"
       >
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-3 mb-1.5">
+          <div className="flex items-center gap-2 mb-1.5">
             <span className={cn(
-              "text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider",
+              "text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0",
               isDone ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
             )}>
               Unit {unit.number}
@@ -60,25 +60,25 @@ export function UnitCard({ unit, subjectColor, progress, onToggleTopic, defaultE
             )}
           </div>
           <h3 className={cn(
-            "text-lg font-bold leading-tight truncate transition-colors",
+            "text-base sm:text-lg font-bold leading-tight transition-colors",
             isDone ? "text-primary" : "text-foreground group-hover:text-primary"
           )}>
             {unit.name}
           </h3>
-          <div className="flex items-center gap-3 mt-3">
+          <div className="flex items-center gap-2 mt-2.5">
             <Progress 
               value={percent} 
               className="h-1.5 flex-1" 
               indicatorClassName={isDone ? "bg-primary" : "bg-current"}
               style={{ color: isDone ? undefined : subjectColor }}
             />
-            <span className="text-xs font-bold text-muted-foreground tabular-nums w-12 text-right">
+            <span className="text-xs font-bold text-muted-foreground tabular-nums w-10 text-right shrink-0">
               {completed}/{total}
             </span>
           </div>
         </div>
         <div className={cn(
-          "w-8 h-8 flex items-center justify-center rounded-full bg-muted/50 text-muted-foreground transition-transform duration-300",
+          "w-10 h-10 flex items-center justify-center rounded-full bg-muted/50 text-muted-foreground transition-transform duration-300 shrink-0",
           expanded && "rotate-180"
         )}>
           <ChevronDown className="w-5 h-5" />
@@ -94,7 +94,7 @@ export function UnitCard({ unit, subjectColor, progress, onToggleTopic, defaultE
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="px-5 pb-5 pt-2 border-t border-border/50 flex flex-col gap-1">
+            <div className="px-3 sm:px-5 pb-4 sm:pb-5 pt-1 border-t border-border/50 flex flex-col gap-0.5 sm:gap-1">
               {isDone && (
                 <div className="mb-4 mt-2 p-3 bg-primary/10 border border-primary/20 rounded-lg flex flex-col items-center justify-center text-center">
                   <span className="text-primary font-bold text-sm">Outstanding work!</span>
@@ -122,18 +122,19 @@ function TopicRow({ topic, index, isCompleted, onToggle }: { topic: Topic, index
   return (
     <label 
       className={cn(
-        "flex items-start gap-3 p-3 rounded-lg cursor-pointer transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.02] select-none",
+        "flex items-start gap-3 px-3 py-3 sm:py-2.5 rounded-lg cursor-pointer transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.02] select-none active:bg-black/[0.04]",
         isCompleted ? "opacity-60 hover:opacity-100" : ""
       )}
     >
-      <div className="mt-0.5">
+      {/* Oversized tap target wrapping the checkbox */}
+      <div className="flex items-center justify-center w-6 h-6 mt-0.5 shrink-0">
         <Checkbox 
           checked={isCompleted} 
           onCheckedChange={onToggle}
-          className={isCompleted ? "border-primary bg-primary text-primary-foreground" : ""}
+          className={cn("w-5 h-5", isCompleted ? "border-primary bg-primary text-primary-foreground" : "")}
         />
       </div>
-      <div className="flex-1 leading-snug">
+      <div className="flex-1 leading-snug min-w-0">
         <span className={cn(
           "text-sm font-medium transition-colors",
           isCompleted ? "text-muted-foreground line-through decoration-muted-foreground/30" : "text-foreground"

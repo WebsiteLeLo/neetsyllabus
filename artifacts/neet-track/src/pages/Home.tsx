@@ -30,15 +30,15 @@ export default function Home() {
     <div className="min-h-[100dvh] bg-background text-foreground flex flex-col">
       <Header progress={progress} />
       
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-        <Tabs defaultValue="physics" className="w-full flex flex-col gap-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <TabsList className="h-14 p-1.5 w-full sm:w-auto grid grid-cols-3 bg-card shadow-sm border border-border">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 md:py-12">
+        <Tabs defaultValue="physics" className="w-full flex flex-col gap-5 sm:gap-8">
+          <div className="flex items-center justify-between gap-3">
+            <TabsList className="h-12 p-1 flex-1 sm:flex-none sm:w-auto grid grid-cols-3 bg-card shadow-sm border border-border">
               {SYLLABUS.map(sub => (
                 <TabsTrigger 
                   key={sub.id} 
                   value={sub.id}
-                  className="h-full text-sm sm:text-base font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all duration-300 rounded-md"
+                  className="h-full text-sm font-bold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all duration-300 rounded-md"
                 >
                   {sub.name}
                 </TabsTrigger>
@@ -47,9 +47,9 @@ export default function Home() {
 
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button variant="outline" size="sm" className="text-muted-foreground hover:text-destructive hover:border-destructive hover:bg-destructive/10">
-                  <RotateCcw className="w-4 h-4 mr-2" />
-                  Reset Progress
+                <Button variant="outline" size="sm" className="shrink-0 text-muted-foreground hover:text-destructive hover:border-destructive hover:bg-destructive/10 px-2 sm:px-3">
+                  <RotateCcw className="w-4 h-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Reset Progress</span>
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
