@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "NEET Track"
+version = "1.0.0"
+id = "artifacts/neet-track"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23172
+
+[services.development]
+run = "pnpm --filter @workspace/neet-track run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/neet-track", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/neet-track/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23172"
+BASE_PATH = "/"
